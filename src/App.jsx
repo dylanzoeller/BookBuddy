@@ -1,39 +1,35 @@
+import { Route, Routes } from "react-router";
+
+import Layout from "./Layout/Layout.jsx";
+import HomePage from "./Layout/HomePage.jsx";
+import Error404 from "./Layout/Error404.jsx";
+
+import Books from "./Books/Books.jsx";
+import SingleBookView from "./Books/SingleBookView.jsx";
+
+import Login from "./Auth/Login.jsx";
+import Register from "./Auth/Register.jsx";
+import Account from "./Auth/Account.jsx";
+
 function App() {
   return (
-    <div>
-      <h1>
-        <img id="logo-image" src="books.png" />
-        Library App
-      </h1>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
 
-      <p>
-        Complete the React components needed to allow users to browse a library catalog, check out
-        books, log in to their account,
-        <br />
-        log out of their account, review their account, and return books that they've finished
-        reading.
-      </p>
+        <Route path="books" element={<Books />} />
 
-      <p>
-        Recall that React really only cares about state. When our state changes our view changes as
-        well.
-      </p>
+        <Route path="books/:id" element={<SingleBookView />} />
 
-      <p>
-        To that end, you may need to use some state in this top-level component in other components
-        by passing them down as a prop.
-      </p>
-      <p>OR</p>
-      <p>
-        Implement context in a way that allows all the components the need to know what's in the
-        context to have access to and be able to consume the right context.
-      </p>
+        <Route path="login" element={<Login />} />
 
-      <p>
-        Don't forget that our URL should dictate our view! Set up React Router to navigate between
-        the different views of your single page application!
-      </p>
-    </div>
+        <Route path="register" element={<Register />} />
+
+        <Route path="account" element={<Account />} />
+
+        <Route path="*" element={<Error404 />} />
+      </Route>
+    </Routes>
   );
 }
 
