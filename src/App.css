@@ -11,3 +11,180 @@ body {
 }
 
 /* Add your own custom styles here */
+#root {
+  width: 100%;
+}
+
+.site-shell {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #4f7cff;
+  padding: 15px 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.brand {
+  text-decoration: none;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #ffe066;
+}
+
+.page-container {
+  margin-top: 20px;
+}
+
+.hero {
+  background-color: #fff8dc;
+  border-radius: 12px;
+  padding: 50px 30px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #4f7cff;
+}
+
+.hero p {
+  font-size: 1.2rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.button {
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary {
+  background-color: #ff914d;
+  color: white;
+}
+
+.primary:hover {
+  background-color: #ff7b21;
+}
+
+.secondary {
+  background-color: #58cc8a;
+  color: white;
+}
+
+.secondary:hover {
+  background-color: #44b874;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.book-detail {
+  display: grid;
+  gap: 30px;
+}
+
+@media (min-width: 700px) {
+  .book-detail {
+    grid-template-columns: 300px 1fr;
+  }
+}
+
+.book-detail img {
+  width: 100%;
+  max-width: 300px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0 20px;
+  border: 2px solid #4f7cff;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+button {
+  cursor: pointer;
+}
+
+.message {
+  color: crimson;
+  font-weight: bold;
+}
+
+.center-card {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  color: #666;
+  padding: 20px;
+}

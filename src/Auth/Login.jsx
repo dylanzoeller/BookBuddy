@@ -1,7 +1,12 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
+import { useAuth } from "../Context/AuthContext.jsx";
+import AuthForm from "./AuthForm.jsx";
+
 function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -26,16 +31,19 @@ function Login() {
 
     const form = new FormData(event.currentTarget);
 
+    const email = form.get("email");
+    const password = form.get("password");
+
     setLoading(true);
     setError("");
 
     try {
       await login({
-        email: form.get("email"),
-        password: form.get("password"),
+        email,
+        password,
       });
 
-      navigate(location.state?.from || "/account");
+      navigate("/account");
     } catch (error) {
       setError(error.message);
     }

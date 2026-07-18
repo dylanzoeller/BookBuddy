@@ -9,39 +9,35 @@ export function AuthProvider({ children }) {
 
   const [token, setToken] = useState(savedToken);
   const [user, setUser] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
+  const [authLoading, setAuthLoading] = useState(Boolean(savedToken));
 
-  async function request(endpoint, options = {}) {
-    const response = await fetch(`${API}${endpoint}`, {
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: token ? `Bearer ${token}` : undefined,
-        ...options.headers,
-      },
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Something went wrong.");
-    }
-
-    return data;
-  }
-
-  async function getAccount() {
-    if (!token) {
+  async function getAccount(currentToken) {
+    if (!currentToken) {
       setUser(null);
       setAuthLoading(false);
       return;
     }
 
+    setAuthLoading(true);
+
     try {
-      const account = await request("/users/me");
-      setUser(account);
+      const response = await fetch(`${API}/users/me`, {
+        headers: {
+          Authorization: `Bearer ${currentToken}`,
+        },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to load account.");
+      }
+
+      setUser(data);
     } catch (error) {
-      logout();
+      localStorage.removeItem("bookBuddyToken");
+      setToken("");
+      setUser(null);
     }
 
     setAuthLoading(false);
@@ -59,12 +55,14 @@ export function AuthProvider({ children }) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.message || "Unable to log in.");
+      throw new Error(data.message || "Invalid email or password.");
     }
 
     localStorage.setItem("bookBuddyToken", data.token);
 
     setToken(data.token);
+
+    return data;
   }
 
   async function register(newUser) {
@@ -85,6 +83,32 @@ export function AuthProvider({ children }) {
     localStorage.setItem("bookBuddyToken", data.token);
 
     setToken(data.token);
+    setUser(data.user);
+
+    return data;
+  }
+
+  async function request(endpoint, options = {}) {
+    const response = await fetch(`${API}${endpoint}`, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+        ...options.headers,
+      },
+    });
+
+    let data = null;
+
+    if (response.status !== 204) {
+      data = await response.json();
+    }
+
+    if (!response.ok) {
+      throw new Error(data?.message || "Something went wrong.");
+    }
+
+    return data;
   }
 
   function logout() {
@@ -92,10 +116,11 @@ export function AuthProvider({ children }) {
 
     setToken("");
     setUser(null);
+    setAuthLoading(false);
   }
 
   useEffect(() => {
-    getAccount();
+    getAccount(token);
   }, [token]);
 
   const value = {
@@ -105,7 +130,7 @@ export function AuthProvider({ children }) {
     login,
     register,
     logout,
-    getAccount,
+    getAccount: () => getAccount(token),
     request,
   };
 
